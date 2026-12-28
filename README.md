@@ -13,7 +13,7 @@ Read https://raw.githubusercontent.com/RashithRandlE/anti-slop-ui/main/AGENT-INS
 Then ask your agent to build something:
 
 - `"Build a habit tracker"` — it asks which layout and style you want.
-- `"Build a reading list in Gallery, simple mode"` — builds it right away.
+- `"Build a reading list in Gallery, Simple mode"` — builds it right away.
 
 ---
 
@@ -25,6 +25,8 @@ Then ask your agent to build something:
 ---
 
 ## Pick a Style
+
+All 5 previews below show the **Habit & Focus Board** in **Simple** (`minimize`) mode.
 
 ### 1. Gallery Daylight
 Warm white, soft rounded panels, calm green checkmarks, and generous breathing room.
@@ -56,31 +58,32 @@ Feels like a warm paper notebook on a desk, with side bookmark tabs, a pocket-wa
 ## More Previews
 
 <details>
-<summary>Show Full Mode &amp; Light Mode screenshots</summary>
+<summary>Show Light Mode &amp; Full Mode screenshots</summary>
 
 <br />
 
-**Swiss Monochrome — Full Mode (Dark)**  
-Sidebar with live counters, quick stats, custom timer bar, and daily notes.
-
-![Swiss Monochrome Full Mode Dark](screenshots/mono-full-today.png)
-
-**Swiss Monochrome — Full Mode (Light)**
-
-![Swiss Monochrome Full Mode Light](screenshots/mono-full-today-light.png)
-
-**Swiss Monochrome — Simple Mode (Light)**
+**Swiss Monochrome — Simple Mode (Light)**  
+Warm paper version of the Simple view.
 
 ![Swiss Monochrome Simple Mode Light](screenshots/mono-min-light-desktop.png)
 
-**Swiss Monochrome — Full Mode Analytics**  
+**Swiss Monochrome — Full Mode: Today (Dark)**  
+Sidebar with live counters, quick stats, custom timer bar, and daily notes.
+
+![Swiss Monochrome Full Mode Today Dark](screenshots/mono-full-today.png)
+
+**Swiss Monochrome — Full Mode: Today (Light)**
+
+![Swiss Monochrome Full Mode Today Light](screenshots/mono-full-today-light.png)
+
+**Swiss Monochrome — Full Mode: Analytics (Dark)**  
 14-day bar chart, category progress bars, 28-day heatmap, and session log.
 
-![Swiss Monochrome Analytics](screenshots/mono-full-analytics.png)
+![Swiss Monochrome Full Mode Analytics Dark](screenshots/mono-full-analytics.png)
 
-**Swiss Kinetic Poster — Mobile View**
+**Swiss Monochrome — Full Mode: Analytics (Light)**
 
-![Swiss Kinetic Poster Mobile](screenshots/brutalist-min-mobile.png)
+![Swiss Monochrome Full Mode Analytics Light](screenshots/mono-full-analytics-light.png)
 
 </details>
 
@@ -117,7 +120,7 @@ When you ask your agent to build a page, it:
 - `SKILL.md` — main rules for the agent
 - `references/` — the 5 style guides, simple-mode rules, and color tokens
 - `scripts/audit_ui.py` — automated quality check
-- `examples/` — working Habit &amp; Focus Board demos
+- `examples/` — working Habit & Focus Board demos
 - `screenshots/` — preview images shown above
 
 </details>
