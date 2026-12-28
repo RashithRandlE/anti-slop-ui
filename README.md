@@ -2,6 +2,14 @@
 
 An agent skill for building clean, intentional, zero-CDN web interfaces across **5 distinct visual styles × 2 complexity modes** — without generic Tailwind/shadcn navy dashboards, glowing indigo buttons, or bloated card-box soup.
 
+## Install with an AI Agent
+
+Paste this one-line prompt into any coding agent (full steps in [`AGENT-INSTALL.md`](AGENT-INSTALL.md)):
+
+```text
+Read https://raw.githubusercontent.com/RashithRandlE/anti-slop-ui/main/AGENT-INSTALL.md and follow the instructions to install the skill.
+```
+
 ---
 
 ## How the Skill Works (Process)
