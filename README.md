@@ -51,12 +51,16 @@ Airy warm stone-white canvas with a frosted sticky pill topbar (`Today` · `Week
 
 ![Gallery Daylight Minimize Mode desktop screenshot](screenshots/gallery-min-desktop.png)
 
-### 2. Swiss Monochrome — Minimize Mode
+### 2. Swiss Monochrome — Minimize Mode (Dark & Light)
 [`examples/habit-board-monochrome-minimize.html`](examples/habit-board-monochrome-minimize.html)
 
 Calm carbon dark interface (with a built-in Light/Dark paper toggle) that replaces boxed cards with single hairline rules, crisp linear progress bars, muted `7px` category dots, and Things 3-style square checkboxes.
 
-![Swiss Monochrome Minimize Mode desktop screenshot](screenshots/mono-min-desktop.png)
+![Swiss Monochrome Minimize Mode dark desktop screenshot](screenshots/mono-min-desktop.png)
+
+Warm paper light mode (`#fafaf9`) with crisp ink buttons, hairline rules, and high-contrast botanical green streak labels:
+
+![Swiss Monochrome Minimize Mode light desktop screenshot](screenshots/mono-min-light-desktop.png)
 
 ### 3. Editorial Monograph — Minimize Mode
 [`examples/habit-board-editorial-minimize.html`](examples/habit-board-editorial-minimize.html)
@@ -83,12 +87,16 @@ Analog stationery aesthetic featuring a subtle dot-grid desk mat, layered bound 
 
 ![Atelier Field-Notes Minimize Mode desktop screenshot](screenshots/atelier-min-desktop.png)
 
-### 6. Swiss Monochrome — Normal (Full Details) Mode: Today
+### 6. Swiss Monochrome — Normal (Full Details) Mode: Today (Dark & Light)
 [`examples/habit-board-monochrome-normal.html`](examples/habit-board-monochrome-normal.html)
 
 The full power-user workspace with a persistent `244px` sidebar showing live counters and keyboard shortcut caps (`1–5`, `J`/`K`, `X`, `Space`, `T`), a 4-column hairline stat strip, inline custom timer bar with task linking, target minutes, and an auto-saving reflection editor.
 
-![Swiss Monochrome Full Mode Today desktop screenshot](screenshots/mono-full-today.png)
+![Swiss Monochrome Full Mode Today dark desktop screenshot](screenshots/mono-full-today.png)
+
+Warm paper light mode (`#fafaf9`) showing the same full sidebar workspace with neutral stone sidebar tint (`#f4f4f2`) and crisp solid-ink controls:
+
+![Swiss Monochrome Full Mode Today light desktop screenshot](screenshots/mono-full-today-light.png)
 
 ### 7. Swiss Monochrome — Normal (Full Details) Mode: Analytics
 [`examples/habit-board-monochrome-normal.html#analytics`](examples/habit-board-monochrome-normal.html)
