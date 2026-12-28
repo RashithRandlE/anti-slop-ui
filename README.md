@@ -1,139 +1,123 @@
 # Anti-Slop UI
 
-An agent skill for building clean, intentional, zero-CDN web interfaces across **5 distinct visual styles × 2 complexity modes** — without generic Tailwind/shadcn navy dashboards, glowing indigo buttons, or bloated card-box soup.
+Build clean, calm web pages with your AI coding agent — **5 visual styles** and **2 layouts**, with zero generic "AI dashboard" look.
 
-## Install with an AI Agent
+## Quick Install
 
-Paste this one-line prompt into any coding agent (full steps in [`AGENT-INSTALL.md`](AGENT-INSTALL.md)):
+Copy and paste this one line into your AI agent:
 
 ```text
 Read https://raw.githubusercontent.com/RashithRandlE/anti-slop-ui/main/AGENT-INSTALL.md and follow the instructions to install the skill.
 ```
 
----
+Then ask your agent to build something:
 
-## How the Skill Works (Process)
-
-Every UI built with this skill follows a repeatable 5-step loop:
-
-1. **Choose a Mode + Style:** Pick the right complexity mode (`minimize` or `normal`) and one of the 5 visual presets (`gallery`, `monochrome`, `editorial`, `brutalist`, or `atelier`). If invoked bare without arguments, the skill asks those two choices first.
-2. **Load Design References:** Read the matching style guide (`references/style-*.md` or `references/tokens.css`) and `references/mode-minimize.md` when in simple mode so layout structure, palette, typography, and known CSS gotchas are applied upfront.
-3. **Build with Offline-Safe Craft:** Generate clean, self-contained HTML/CSS/JS using system font stacks, `tabular-nums`, proper widescreen space, native control hygiene (`accent-color`, hidden numeric spinners, safe mobile scoping), and `localStorage` persistence.
-4. **Static Audit:** Run `scripts/audit_ui.py` against the built file to verify JS syntax, style rules, and mode constraints:
-   ```bash
-   python3 scripts/audit_ui.py path/to/index.html --style <gallery|monochrome|editorial|brutalist|atelier> --mode <normal|minimize>
-   ```
-5. **Visual Pixel Review:** Capture headless Chromium screenshots at **widescreen (`1600×900`)** and **mobile (`390×844`)** across primary views, inspect the actual PNGs for clipping, overflow, wrapping collisions, or wasted space, fix any defect, and re-audit.
+- `"Build a habit tracker"` — it asks which layout and style you want.
+- `"Build a reading list in Gallery, simple mode"` — builds it right away.
 
 ---
 
-## 2 Complexity Modes
+## Pick a Layout
 
-| Mode | Name | Best For | Key Rules |
-|---|---|---|---|
-| `minimize` | **Minimize Mode (HCI-First)** | Everyday users, calm focus tools, mobile-friendly planners | Max **3 plain tabs**, progressive disclosure (`<details>`), `44px–46px+` targets, plain human language, full widescreen layout (never a narrow mobile tube) |
-| `normal` | **Normal Mode (Full)** | Power users needing full density and control | Persistent sidebar with live counters, hairline stat strips, tables, inline SVG charts/heatmaps, custom inputs, keyboard shortcuts (`1–5`, `J`/`K`, `X`, `Space`, `T`) |
+- **Simple (`minimize`)** — Best for everyday use. Only 3 plain tabs, big clickable rows, and extra options tucked away until you click *Show*.
+- **Full (`normal`)** — Best when you want everything visible: sidebar counters, charts, tables, custom inputs, and keyboard shortcuts.
 
 ---
 
-## 5 Curated Visual Styles
+## Pick a Style
 
-| Style ID | Name | Visual Character | Reference |
-|---|---|---|---|
-| `gallery` | **Gallery Daylight** | Warm stone canvas (`#f8f8f6`), frosted pill topbar, crisp ring timer, soft `16px` white panels, botanical green completion pills | [`references/style-gallery.md`](references/style-gallery.md) |
-| `monochrome` | **Swiss Monochrome** | True neutral carbon dark (`#0b0b0c`) + warm paper light (`#fafaf9`), hairline dividers, Things 3 square checkboxes, crisp mono metrics | [`references/tokens.css`](references/tokens.css) |
-| `editorial` | **Editorial Monograph** | Warm alabaster broadsheet (`#f6f2ea`), serif masthead, oxblood accent (`#7c2d28`), double-rule navigation, dotted print leaders | [`references/style-editorial.md`](references/style-editorial.md) |
-| `brutalist` | **Swiss Kinetic Poster** | Newsprint off-white (`#efece6`), sharp `0px` corners, exposed `1.5px` structural grid, vermilion streak block, acid-yellow active state, mono `X` checkboxes | [`references/style-brutalist.md`](references/style-brutalist.md) |
-| `atelier` | **Atelier Field-Notes** | Dot-grid desk mat (`#ece5d8`), bound notebook silhouette with spine stitch, sticky Manila bookmark tabs, 60-tick pocket-watch dial, graph-paper notes | [`references/style-atelier.md`](references/style-atelier.md) |
+### 1. Gallery Daylight
+Warm white, soft rounded panels, calm green checkmarks, and generous breathing room.
 
----
+![Gallery Daylight preview](screenshots/gallery-min-desktop.png)
 
-## Screenshot Gallery (Habit & Daily Focus Board Demo)
+### 2. Swiss Monochrome
+Quiet dark mode (with a Light mode toggle), thin clean lines, and sharp square checkboxes.
 
-All screenshots below were rendered directly from the standalone HTML demos in [`examples/`](examples/) using headless Chromium (`1600×900` desktop, `390×844` mobile). Every file passed `audit_ui.py` with **0 errors, 0 warnings**.
+![Swiss Monochrome preview](screenshots/mono-min-desktop.png)
 
-### 1. Gallery Daylight — Minimize Mode
-[`examples/habit-board-gallery-minimize.html`](examples/habit-board-gallery-minimize.html)
+### 3. Editorial Monograph
+Feels like a printed magazine — classic serif titles, oxblood red accents, and dotted lines.
 
-Airy warm stone-white canvas with a frosted sticky pill topbar (`Today` · `Week` · `Habits`), clean circular progress ring timer on the left rail, and horizontal split cards for priorities and daily habits.
+![Editorial Monograph preview](screenshots/editorial-min-desktop.png)
 
-![Gallery Daylight Minimize Mode desktop screenshot](screenshots/gallery-min-desktop.png)
+### 4. Swiss Kinetic Poster
+Bold poster style with crisp square corners, strong black borders, bright red streaks, and acid-yellow highlights.
 
-### 2. Swiss Monochrome — Minimize Mode (Dark & Light)
-[`examples/habit-board-monochrome-minimize.html`](examples/habit-board-monochrome-minimize.html)
+![Swiss Kinetic Poster preview](screenshots/brutalist-min-desktop.png)
 
-Calm carbon dark interface (with a built-in Light/Dark paper toggle) that replaces boxed cards with single hairline rules, crisp linear progress bars, muted `7px` category dots, and Things 3-style square checkboxes.
+### 5. Atelier Field-Notes
+Feels like a warm paper notebook on a desk, with side bookmark tabs, a pocket-watch timer, and grid notes.
 
-![Swiss Monochrome Minimize Mode dark desktop screenshot](screenshots/mono-min-desktop.png)
-
-Warm paper light mode (`#fafaf9`) with crisp ink buttons, hairline rules, and high-contrast botanical green streak labels:
-
-![Swiss Monochrome Minimize Mode light desktop screenshot](screenshots/mono-min-light-desktop.png)
-
-### 3. Editorial Monograph — Minimize Mode
-[`examples/habit-board-editorial-minimize.html`](examples/habit-board-editorial-minimize.html)
-
-A centered broadsheet layout (*The Daily Ledger*) with no sidebar, pairing an uppercase metadata strip, serif masthead, compact bordered timer dock, double-rule navigation, italic completion ratio, and dotted print leaders between habit names and streak counts.
-
-![Editorial Monograph Minimize Mode desktop screenshot](screenshots/editorial-min-desktop.png)
-
-### 4. Swiss Kinetic Poster — Minimize Mode (Desktop & Mobile)
-[`examples/habit-board-brutalist-minimize.html`](examples/habit-board-brutalist-minimize.html)
-
-Bold high-contrast Swiss poster geometry: strictly sharp `0px` corners, exposed `1.5px` black borders, vermilion active-streak cell, acid-yellow active tab, inverted black focus timer block, and bold monospace `X` checkboxes.
-
-![Swiss Kinetic Poster Minimize Mode desktop screenshot](screenshots/brutalist-min-desktop.png)
-
-Mobile `390×844` keeps the 3-column poster nav, stacked masthead cells, and inverted timer block crisp with zero horizontal overflow:
-
-![Swiss Kinetic Poster Minimize Mode mobile screenshot](screenshots/brutalist-min-mobile.png)
-
-### 5. Atelier Field-Notes — Minimize Mode
-[`examples/habit-board-atelier-minimize.html`](examples/habit-board-atelier-minimize.html)
-
-Analog stationery aesthetic featuring a subtle dot-grid desk mat, layered bound notebook page with a dashed terracotta spine stitch, protruding Manila bookmark tabs, an angled rubber-stamp streak badge, and a 60-tick pocket-watch SVG timer dial.
-
-![Atelier Field-Notes Minimize Mode desktop screenshot](screenshots/atelier-min-desktop.png)
-
-### 6. Swiss Monochrome — Normal (Full Details) Mode: Today (Dark & Light)
-[`examples/habit-board-monochrome-normal.html`](examples/habit-board-monochrome-normal.html)
-
-The full power-user workspace with a persistent `244px` sidebar showing live counters and keyboard shortcut caps (`1–5`, `J`/`K`, `X`, `Space`, `T`), a 4-column hairline stat strip, inline custom timer bar with task linking, target minutes, and an auto-saving reflection editor.
-
-![Swiss Monochrome Full Mode Today dark desktop screenshot](screenshots/mono-full-today.png)
-
-Warm paper light mode (`#fafaf9`) showing the same full sidebar workspace with neutral stone sidebar tint (`#f4f4f2`) and crisp solid-ink controls:
-
-![Swiss Monochrome Full Mode Today light desktop screenshot](screenshots/mono-full-today-light.png)
-
-### 7. Swiss Monochrome — Normal (Full Details) Mode: Analytics
-[`examples/habit-board-monochrome-normal.html#analytics`](examples/habit-board-monochrome-normal.html)
-
-Minimalist data view with a 14-day inline SVG bar chart, 28-day category completion breakdown bars, a single-row 28-day check-in heatmap strip, and an editable Focus Session Log table.
-
-![Swiss Monochrome Full Mode Analytics desktop screenshot](screenshots/mono-full-analytics.png)
+![Atelier Field-Notes preview](screenshots/atelier-min-desktop.png)
 
 ---
 
-## Repository Structure
+## More Previews
 
-```text
-anti-slop-ui/
-├── SKILL.md                 # Skill definition, routing, and anti-slop rules
-├── references/              # 5 style guides, Minimize Mode HCI rules, anti-slop audit guide, starter CSS tokens
-├── scripts/
-│   └── audit_ui.py          # Static validator for styles, modes, and inline JS syntax
-├── examples/                # 6 standalone offline HTML demos (5 minimize + 1 normal/full)
-└── screenshots/             # Real Chromium renders documented above
-```
+<details>
+<summary>Show Full Mode &amp; Light Mode screenshots</summary>
 
-## Using This Skill
+<br />
 
-Copy the repository contents into your agent's skills directory (for example, `~/.gemini/config/skills/swiss-monochrome-ui/` or `~/.gemini/config/skills/anti-slop-ui/`), then invoke it with a mode and style:
+**Swiss Monochrome — Full Mode (Dark)**  
+Sidebar with live counters, quick stats, custom timer bar, and daily notes.
 
-- Bare prompt (asks you to pick mode + style): `/swiss-monochrome-ui build a habit tracker`
-- Direct prompt: `/swiss-monochrome-ui gallery minimize build a reading list`
-- Full workspace: `/swiss-monochrome-ui monochrome normal build a sprint tracker`
-- Refactor audit: `/swiss-monochrome-ui audit page.html`
+![Swiss Monochrome Full Mode Dark](screenshots/mono-full-today.png)
 
-> Note: Inside `SKILL.md`, the `audit_ui.py` path references `~/.gemini/config/skills/swiss-monochrome-ui/scripts/audit_ui.py`; adjust that path if you install the skill under a different folder name.
+**Swiss Monochrome — Full Mode (Light)**
+
+![Swiss Monochrome Full Mode Light](screenshots/mono-full-today-light.png)
+
+**Swiss Monochrome — Simple Mode (Light)**
+
+![Swiss Monochrome Simple Mode Light](screenshots/mono-min-light-desktop.png)
+
+**Swiss Monochrome — Full Mode Analytics**  
+14-day bar chart, category progress bars, 28-day heatmap, and session log.
+
+![Swiss Monochrome Analytics](screenshots/mono-full-analytics.png)
+
+**Swiss Kinetic Poster — Mobile View**
+
+![Swiss Kinetic Poster Mobile](screenshots/brutalist-min-mobile.png)
+
+</details>
+
+<details>
+<summary>Try the sample HTML files</summary>
+
+<br />
+
+Download any file below and open it directly in your browser — no server or internet required:
+
+- [Gallery Daylight (Simple)](examples/habit-board-gallery-minimize.html)
+- [Swiss Monochrome (Simple)](examples/habit-board-monochrome-minimize.html)
+- [Editorial Monograph (Simple)](examples/habit-board-editorial-minimize.html)
+- [Swiss Kinetic Poster (Simple)](examples/habit-board-brutalist-minimize.html)
+- [Atelier Field-Notes (Simple)](examples/habit-board-atelier-minimize.html)
+- [Swiss Monochrome (Full)](examples/habit-board-monochrome-normal.html)
+
+</details>
+
+<details>
+<summary>How it works &amp; what's inside</summary>
+
+<br />
+
+When you ask your agent to build a page, it:
+1. Picks a **layout** (`minimize` or `normal`) and **style**.
+2. Follows the matching style guide in `references/`.
+3. Builds a single clean HTML file with system fonts (works offline).
+4. Checks the file with `scripts/audit_ui.py`.
+5. Takes desktop and mobile screenshots to catch and fix visual bugs.
+
+**Files in this repo:**
+- `AGENT-INSTALL.md` — install steps your AI agent reads
+- `SKILL.md` — main rules for the agent
+- `references/` — the 5 style guides, simple-mode rules, and color tokens
+- `scripts/audit_ui.py` — automated quality check
+- `examples/` — working Habit &amp; Focus Board demos
+- `screenshots/` — preview images shown above
+
+</details>
